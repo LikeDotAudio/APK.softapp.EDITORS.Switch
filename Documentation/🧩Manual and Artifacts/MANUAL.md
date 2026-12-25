@@ -71,5 +71,5 @@ Inside the CAD, **Save** puts the block in the drawing. Standalone, **Save** wri
 ## Limits
 
 - **This app does not configure the switch.** It plans only. It sends nothing to the hardware.
-- The PoE watts per port are planned values.
+- The PoE watts per port come from the plan.
 - A discovered switch gets plain ports. The app does not invent profiles or neighbors.
