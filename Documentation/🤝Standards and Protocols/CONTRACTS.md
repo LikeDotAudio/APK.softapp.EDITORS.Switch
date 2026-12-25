@@ -90,3 +90,23 @@ A problem card also publishes a retained record on `APK.audio/System/Problems/{s
 | IEEE 802.3af/at | PoE watts and budget |
 | DiffServ DSCP | QoS value of each profile |
 | ISO 16739-1:2024 (IFC4X3_ADD2) | the `.ifc` twin of the saved model |
+
+## Other contracts
+
+| Item | Contract | Kept by |
+|---|---|---|
+| `?bim=` or `window.APK_BIM_API` | other BIM base address | [`js/siteIfc.js:7`](../../js/siteIfc.js#L7) |
+| VLAN system body | `{kind: "vlan", vlan_id, name, profile, dscp, members: [{ref, pin, tagged?}]}`; VLAN 1-4094 | [`js/switchBench.js:76`](../../js/switchBench.js#L76) |
+| bench unit match | by `ref`, else discovered MAC, else the only instance of the part | [`js/switchBench.js:38`](../../js/switchBench.js#L38) |
+| files | download `site.ifc`; standalone `switch_<name>.json` and `.ifc`; Open takes `.json` with a `ports` list | [`js/switchApp.js:249`](../../js/switchApp.js#L249) |
+| tables | APKTable ids `switch-ports`, `switch-discovered` | [`js/switchApp.js:337`](../../js/switchApp.js#L337) |
+
+## Audit coverage
+
+Line-by-line audit of the source. Files under `vendor/` and `Documentation/` are not included.
+
+Read: display.json, config/discovery.json (long lines cut), js/switchModel.js, js/switchDiscovered.js, js/siteIfc.js, js/switchBench.js, js/switchApp.js (long lines cut).
+
+Not read: js/bimLibrary.js (same code as the PowerChain picker), index.html, css/*, package.json, tests/*, README.md.
+
+Rows above that concern the files that were not read were not re-checked.
